@@ -33,6 +33,9 @@ Once your project is complete, please upload it to GitHub and send me the link b
 - The floors will be visited in the order provided by the user.
 
 ### Instructions for use
-1. Clone this repo: 
-``
-2. 
+1. Clone this repo (or copy the contents of `elevator.py` into a local file with the same name):
+`git clone git@github.com:phillewis1/elevator-smx.git`
+2. Change into the directory (if not already in it):
+`cd elevator-smx`
+3. Run the script:
+`python3 elevator.py`

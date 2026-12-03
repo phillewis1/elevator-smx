@@ -24,6 +24,14 @@ def prompt(message, parser_fun):
     except argparse.ArgumentTypeError as e:
       print(f'Invalid input: {e}')
 
+def calc_travel_time(floors, start, time_per_floor):
+  time = 0
+  current = start
+  for floor in floors:
+    time += abs(floor - current) * time_per_floor
+    current = floor
+  return time
+
 def main():
   parser = argparse.ArgumentParser(description='Elevator travel time calculator')
   parser.add_argument('--start', type=positive_int)
@@ -46,9 +54,13 @@ def main():
   if seconds_per_floor is None:
     seconds_per_floor = 10
 
-  print(f'{start}: starting floor')
-  print(f'{floors}: floors visited')
-  print(f'{seconds_per_floor}: seconds per floor')
+  travel_time = calc_travel_time(floors, start, seconds_per_floor)
+
+  floors.insert(0, start)
+  print(f'Starting floor: {start}')
+  print(f'Floors visited (in order): {floors}')
+  print(f'Travel time per floor: {seconds_per_floor}')
+  print(f'Total travel time: {travel_time}')
 
 
 if __name__ == "__main__":

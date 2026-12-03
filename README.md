@@ -55,9 +55,13 @@ If these values are ommited when running the command, the script will ask the us
 git clone git@github.com:phillewis1/elevator-smx.git
 ```
 2. Change into the directory (if not already in it):
-`cd elevator-smx`
+```
+cd elevator-smx
+```
 3. Run the script:
-`python3 elevator.py`
+```
+python3 elevator.py
+```
 4. If the user would like to provide starting values when running the command, simply pass arguments with the command:
 ```
 python3 elevator.py --start 12 --seconds-per-floor 10 --floors 2,9,1,32
